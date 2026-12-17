@@ -5,7 +5,6 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.StandardMethodCodec
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 class VideoCapabilityMethodChannel : MethodChannel.MethodCallHandler {

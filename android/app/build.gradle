@@ -27,8 +27,8 @@ if (flutterVersionName == null) {
 
 android {
     namespace "com.feelsoftware.slidemix"
-    compileSdk 36
-    buildToolsVersion = '36.0.0'
+    compileSdk 37
+    buildToolsVersion = '37.0.0'
     ndkVersion flutter.ndkVersion
 
     compileOptions {
@@ -46,7 +46,8 @@ android {
 
     defaultConfig {
         minSdkVersion 24
-        targetSdkVersion 36
+        //noinspection EditedTargetSdkVersion
+        targetSdkVersion 37
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         resourceConfigurations += ['en', 'uk']
@@ -61,7 +62,7 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig signingConfigs.debug
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 
@@ -73,7 +74,7 @@ flutter {
 }
 
 dependencies {
-    implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0"
+    implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0"
 
     implementation files('libs/ffmpeg-kit-gpl-6.0.aar')
 

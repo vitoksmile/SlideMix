@@ -1,5 +1,6 @@
 package com.feelsoftware.slidemix.ffmpeg
 
+import android.annotation.SuppressLint
 import android.os.Handler
 import android.os.Looper
 import com.arthenica.ffmpegkit.FFmpegKit
@@ -106,6 +107,7 @@ class FFmpegMethodChannel private constructor() :
     }
 }
 
+@SuppressLint("UnsafeOptInUsageError")
 @Serializable
 private data class FFmpegReturnCode(
     val isSuccess: Boolean,

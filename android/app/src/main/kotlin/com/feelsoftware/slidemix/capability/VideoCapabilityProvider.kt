@@ -2,6 +2,7 @@
 
 package com.feelsoftware.slidemix.capability
 
+import android.annotation.SuppressLint
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.util.Range
@@ -36,7 +37,7 @@ class VideoCapabilityProvider {
                 val sizes = mutableListOf<VideoSize?>()
 
                 val videoCapabilities = info.getCapabilitiesForType(type).videoCapabilities
-                val supportedHeights = videoCapabilities.supportedHeights
+                val supportedHeights = videoCapabilities?.supportedHeights ?: continue
 
                 supportedVideoResolutions.forEach { (width, height) ->
                     sizes += calculateSize(videoCapabilities, supportedHeights, width, height)
@@ -75,12 +76,14 @@ class VideoCapabilityProvider {
     }
 }
 
+@SuppressLint("UnsafeOptInUsageError")
 @Serializable
 data class VideoCapability(
     val mime: String,
     val sizes: List<VideoSize>,
 )
 
+@SuppressLint("UnsafeOptInUsageError")
 @Serializable
 data class VideoSize(
     val width: Int,
