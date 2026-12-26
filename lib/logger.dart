@@ -14,6 +14,7 @@ class Logger {
   const Logger._();
 
   static bool get _crashlyticsEnabled => !kDebugMode;
+  static bool _analyticsEnabled = false;
 
   static Future init() async {
     FlutterError.onError = _fatalError;
@@ -28,6 +29,13 @@ class Logger {
     );
     await FirebaseCrashlytics.instance
         .setCrashlyticsCollectionEnabled(_crashlyticsEnabled);
+    await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(false);
+  }
+
+  static Future<void> setAnalyticsEnabled(bool enabled) async {
+    _analyticsEnabled = !kDebugMode && enabled;
+    await FirebaseAnalytics.instance
+        .setAnalyticsCollectionEnabled(_analyticsEnabled);
   }
 
   static void d(String message) {
@@ -116,14 +124,14 @@ class _NavigationLogger extends RouteObserver<Route<dynamic>> {
       screenClass = (route.settings as AppRouteSettings).screenClass.toString();
     }
 
-    if (Logger._crashlyticsEnabled) {
+    if (Logger._analyticsEnabled) {
       FirebaseAnalytics.instance
           .logScreenView(
             screenName: route.settings.name,
             screenClass: screenClass,
           )
           .ignore();
-    } else {
+    } else if (!Logger._crashlyticsEnabled) {
       Logger._loggerImpl.w('onScreenShown $screenClass, ${_routeToLog(route)}');
     }
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:slidemix/age_signals.dart';
 import 'package:slidemix/colors.dart';
 import 'package:slidemix/database.dart';
 import 'package:slidemix/file_manager.dart';
@@ -36,7 +37,7 @@ void main() async {
   ));
 }
 
-class SlideMixApp extends StatelessWidget {
+class SlideMixApp extends StatefulWidget {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey();
 
   final AppDatabase appDatabase;
@@ -51,15 +52,28 @@ class SlideMixApp extends StatelessWidget {
   });
 
   @override
+  State<SlideMixApp> createState() => _SlideMixAppState();
+}
+
+class _SlideMixAppState extends State<SlideMixApp> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AgeSignalsService.checkAndApplyAnalyticsPolicy();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Setup(
-      appDatabase: appDatabase,
-      fileManager: fileManager,
-      sharedPreferences: sharedPreferences,
+      appDatabase: widget.appDatabase,
+      fileManager: widget.fileManager,
+      sharedPreferences: widget.sharedPreferences,
       child: MaterialApp(
         theme: _buildTheme(Brightness.light),
         debugShowCheckedModeBanner: false,
-        navigatorKey: navigatorKey,
+        navigatorKey: SlideMixApp.navigatorKey,
         navigatorObservers: [
           NavigationStackObserver(),
           Logger.navigatorObserver,
