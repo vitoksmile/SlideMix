@@ -13,5 +13,6 @@ import Flutter
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     FFmpegMethodChannel.register(with: engineBridge.pluginRegistry)
+    AgeSignalsMethodChannel.register(with: engineBridge.pluginRegistry)
   }
 }
